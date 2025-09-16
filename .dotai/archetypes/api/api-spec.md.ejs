@@ -1,0 +1,27 @@
+# {{product_name}} API Specification
+
+## Authentication
+- OAuth2 Client Credentials with JWT audience `{{org}}-api`
+- All requests require `X-Request-Id`
+
+## Core Endpoints
+| Method | Path | Description |
+| ------ | ---- | ----------- |
+| GET | /v1/entities | List entities |
+| POST | /v1/entities | Create entity |
+| GET | /v1/entities/{id} | Retrieve single entity |
+
+## Error Model
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "requestId": "uuid"
+  }
+}
+```
+
+## Versioning
+- Default version pinned via `Accept: application/vnd.{{org}}.v1+json`
+- Breaking changes require new major version

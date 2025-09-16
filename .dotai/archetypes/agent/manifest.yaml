@@ -1,0 +1,27 @@
+name: agent
+description: Research/agentic workflow archetype optimized for experimentation.
+variables:
+  codename: string
+  focus: string
+  org: string
+generators:
+  - copy: mission.md.ejs
+    to: docs/{{codename}}-mission.md
+  - copy: research-plan.md.ejs
+    to: docs/research-plan.md
+  - copy: evaluation-matrix.md.ejs
+    to: docs/evaluation-matrix.md
+  - copy: CLAUDE.md.ejs
+    to: CLAUDE.md
+post_actions:
+  - run: npx -y task-master-ai add-tag {{codename}} --description="{{focus}} research"
+  - run: npx -y task-master-ai use-tag {{codename}}
+  - run: npx -y task-master-ai parse-prd docs/{{codename}}-mission.md
+  - run: npx -y task-master-ai analyze-complexity --research
+  - run: npx -y task-master-ai expand --all --research
+rules:
+  enforce:
+    - .cursor/rules/research/loop.mdc
+    - .cursor/rules/project-status.mdc
+guards:
+  forbid_master_tag_work: true

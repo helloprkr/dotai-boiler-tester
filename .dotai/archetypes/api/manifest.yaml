@@ -1,0 +1,26 @@
+name: api
+description: Backend API service archetype with contract-first design.
+variables:
+  product_name: string
+  org: string
+generators:
+  - copy: prd.md.ejs
+    to: .taskmaster/docs/prd-{{product_name}}.md
+  - copy: api-spec.md.ejs
+    to: docs/api-spec.md
+  - copy: runbook.md.ejs
+    to: docs/runbook.md
+  - copy: CLAUDE.md.ejs
+    to: CLAUDE.md
+post_actions:
+  - run: npx -y task-master-ai add-tag {{product_name}}-api --description="{{product_name}} API delivery"
+  - run: npx -y task-master-ai use-tag {{product_name}}-api
+  - run: npx -y task-master-ai parse-prd .taskmaster/docs/prd-{{product_name}}.md
+  - run: npx -y task-master-ai analyze-complexity --research
+  - run: npx -y task-master-ai expand --all --research
+rules:
+  enforce:
+    - .cursor/rules/taskmaster/dev-workflow.mdc
+    - .cursor/rules/project-status.mdc
+guards:
+  forbid_master_tag_work: true

@@ -1,42 +1,43 @@
-# .ai Scripts
+# Repository Scripts
 
-This directory contains utility scripts for the .ai tooling system.
+Utility helpers that keep the `.ai` workflow fast and accurate.
 
-## Timestamp Management
+## Timestamp Management (`timestamp.sh`)
 
-The `timestamp.sh` script provides automated timestamp management for status updates and other .ai files. This ensures consistent time tracking across all project documentation.
+The timestamp script manages daily session logs and ensures consistent UTC stamps.
 
 ### Usage
-
 ```bash
-# Start a new session (creates YYYY-MM-DD.md with initialized timestamps)
-./.ai/scripts/timestamp.sh start
+# Start a new session file (creates .ai/status/YYYY-MM-DD.md)
+./scripts/timestamp.sh start
 
-# End a session (creates YYYY-MM-DD-EOD.md with calculated duration)
-./.ai/scripts/timestamp.sh end
+# End the current session (writes .ai/status/YYYY-MM-DD-EOD.md)
+./scripts/timestamp.sh end
 
-# Update timestamp in a specific file
-./.ai/scripts/timestamp.sh update path/to/file.md
+# Refresh the "Last Updated" field of an existing status file
+./scripts/timestamp.sh update .ai/status/YYYY-MM-DD.md
 ```
 
 ### Features
+- Automatically creates session files with timestamp scaffolding.
+- Calculates session duration between start and end commands.
+- Updates "Last Updated" lines in any doc that follows the template.
+- Keeps all timestamps in `YYYY-MM-DD HH:MM:SS UTC`.
 
-- Automatically creates session files with proper timestamp sections
-- Calculates session duration from start to end time
-- Updates "Last Updated" timestamps in existing files
-- Maintains consistent UTC time format across all files
-- Creates proper EOD (End of Day) status files
+## Project Structure Snapshots (`tree.sh`)
 
-### Integration with .ai Workflow
+Generates a lightweight directory tree so reviews can see the current layout without running `tree`.
 
-This script is designed to be used in conjunction with the session start/end procedures:
+### Usage
+```bash
+# Write the default snapshot to .ai/status/project-structure.md
+./scripts/tree.sh
 
-1. At the beginning of a session, run `timestamp.sh start`
-2. Throughout the session, periodically run `timestamp.sh update .ai/status/YYYY-MM-DD.md`
-3. At the end of a session, run `timestamp.sh end`
+# Custom root, output file, and depth
+./scripts/tree.sh src reports/structure.md 3
+```
 
-### Timestamp Format
-
-All timestamps follow the standard format: `YYYY-MM-DD HH:MM:SS UTC`
-
-For more details on the timestamp procedure, see [.ai/status/timestamp-template.md](../status/timestamp-template.md). 
+### Features
+- Skips common noise directories (`node_modules`, `.git`, build outputs).
+- Supports configurable depth to avoid noisy dumps.
+- Stamps each snapshot with the generation time for auditing.

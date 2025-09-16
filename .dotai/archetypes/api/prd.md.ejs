@@ -1,0 +1,33 @@
+<context>
+# Overview
+{{product_name}} API enables external and internal clients at {{org}} to programmatically orchestrate the platform.
+
+# Project Context
+- Stage: Pre-MVP
+- Success metric: 3 partner integrations active.
+- Constraints: Strict audit logging, schema versioning from day one.
+
+# Consumers
+- Partner integrations
+- Internal dashboard
+- Automation scripts
+</context>
+<PRD>
+# Capabilities
+- Authenticated REST endpoints for core domain objects
+- Webhook dispatch for event notifications
+- Rate-limited API keys with rotation support
+
+# Roadmap
+1. Ship `/health`, `/auth/token`, `/entities`
+2. Add webhooks + retries
+3. Provide docs + SDK scaffolds
+
+# Dependencies
+- Shared domain models from monorepo package `@{{org}}/domain`
+- Observability stack with traces + logs
+
+# Acceptance
+- OpenAPI spec published and versioned
+- Sandbox environment available to partners
+</PRD>

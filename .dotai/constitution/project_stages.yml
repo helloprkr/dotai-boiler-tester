@@ -1,0 +1,25 @@
+stages:
+  pre-mvp:
+    description: "Exploratory build to prove core value."
+    focus:
+      - ship core flows quickly
+      - capture learnings aggressively
+    guardrails:
+      - keep security basics in place
+      - prefer lightweight tests over exhaustive suites
+  mvp:
+    description: "Stabilize product and onboard first users."
+    focus:
+      - close high-severity bugs fast
+      - add observability for key flows
+    guardrails:
+      - ensure CI green
+      - document new architectural decisions
+  production:
+    description: "Scale with reliability and team collaboration."
+    focus:
+      - harden performance and resilience
+      - enforce code ownership & review
+    guardrails:
+      - require regression tests for features
+      - run security scan before release

@@ -1,0 +1,166 @@
+#!/usr/bin/env node
+const fs = require("fs");
+const fsp = require("fs/promises");
+const path = require("path");
+const { spawn } = require("child_process");
+
+const ROOT = process.cwd();
+const DOTAI = path.join(ROOT, ".dotai");
+const ARCH_ROOT = path.join(DOTAI, "archetypes");
+
+function die(msg) {
+  console.error(msg);
+  process.exit(1);
+}
+
+function render(text, vars) {
+  return text.replace(/{{\s*([\w.-]+)\s*}}/g, (_, key) => {
+    return Object.prototype.hasOwnProperty.call(vars, key) ? String(vars[key]) : "";
+  });
+}
+
+async function copyTemplateDir(fromDir, toDir, vars) {
+  await fsp.mkdir(toDir, { recursive: true });
+  const entries = await fsp.readdir(fromDir, { withFileTypes: true });
+  for (const entry of entries) {
+    const src = path.join(fromDir, entry.name);
+    const targetName = render(entry.name, vars).replace(/\.ejs$/, "");
+    const dest = path.join(toDir, targetName);
+
+    if (entry.isDirectory()) {
+      await copyTemplateDir(src, dest, vars);
+      continue;
+    }
+
+    const template = await fsp.readFile(src, "utf8");
+    const rendered = render(template, vars);
+    await fsp.mkdir(path.dirname(dest), { recursive: true });
+    await fsp.writeFile(dest, rendered, "utf8");
+  }
+}
+
+function run(cmd, args, options = {}) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(cmd, args, { stdio: "inherit", ...options });
+    child.on("exit", (code) => {
+      if (code === 0) {
+        resolve();
+      } else {
+        reject(new Error(`${cmd} ${args.join(" ")} exited with code ${code}`));
+      }
+    });
+  });
+}
+
+async function ensureGuard() {
+  const guardPath = path.join(DOTAI, "guards", "forbid_master_tag");
+  await fsp.mkdir(path.dirname(guardPath), { recursive: true });
+  await fsp.writeFile(guardPath, "true", "utf8");
+}
+
+async function handleInit(argv) {
+  const args = Object.fromEntries(argv.map((token) => {
+    const [rawKey, ...rest] = token.split("=");
+    const key = rawKey.replace(/^--/, "");
+    const value = rest.length ? rest.join("=") : true;
+    return [key, value];
+  }));
+
+  const archetype = args.archetype || args.a;
+  const name = args.name || args.n;
+  const org = args.org || "acme";
+
+  if (!archetype || !name) {
+    die("Usage: dotai init --archetype=<name> --name=<feature> [--org=<org>]");
+  }
+
+  const archDir = path.join(ARCH_ROOT, archetype);
+  if (!fs.existsSync(archDir)) {
+    die(`Archetype not found: ${archetype}`);
+  }
+
+  const vars = {
+    product_name: name,
+    name,
+    org,
+    codename: name,
+    focus: args.focus || `${name} initiative`
+  };
+
+  await copyTemplateDir(archDir, ROOT, vars);
+  await ensureGuard();
+
+  console.log(`\nScaffolded archetype '${archetype}' for '${name}'.`);
+  console.log("Running default post actions (Task Master bootstrap)...\n");
+
+  const conda = process.platform === "win32" ? { shell: true } : {};
+  const commands = [
+    ["npx", ["-y", "task-master-ai", "add-tag", name, `--description=${name} feature work`]],
+    ["npx", ["-y", "task-master-ai", "use-tag", name]],
+    ["npx", ["-y", "task-master-ai", "parse-prd", `.taskmaster/docs/prd-${name}.md`]],
+    ["npx", ["-y", "task-master-ai", "analyze-complexity", "--research"]],
+    ["npx", ["-y", "task-master-ai", "expand", "--all", "--research"]]
+  ];
+
+  for (const [cmd, argsList] of commands) {
+    try {
+      await run(cmd, argsList, conda);
+    } catch (err) {
+      console.warn(`⚠️  Post action failed (${cmd}): ${err.message}`);
+      break;
+    }
+  }
+
+  console.log("\n✅ Done. Next steps:\n- Open your IDE agent, run /task:next\n- Keep work isolated to the new tag");
+}
+
+async function handleCheck() {
+  const metaPath = path.join(DOTAI, "meta_profile.json");
+  if (!fs.existsSync(metaPath)) {
+    die("Missing .dotai/meta_profile.json");
+  }
+  const meta = JSON.parse(await fsp.readFile(metaPath, "utf8"));
+  const required = ["prompt_metadata", "v5_control_flags", "v5_response_contract", "invariants"];
+  for (const key of required) {
+    if (!(key in meta)) {
+      die(`meta_profile.json missing '${key}'`);
+    }
+  }
+  console.log("✅ meta_profile.json ok");
+
+  const statePath = path.join(ROOT, ".taskmaster", "state.json");
+  if (fs.existsSync(statePath)) {
+    try {
+      const state = JSON.parse(await fsp.readFile(statePath, "utf8"));
+      if (state.currentTag === "master") {
+        die("❌ currentTag is 'master'. Switch to a feature tag before continuing.");
+      }
+      console.log(`✅ currentTag='${state.currentTag}' ok`);
+    } catch (error) {
+      die(`Unable to parse ${statePath}: ${error.message}`);
+    }
+  } else {
+    console.log("ℹ️ No Task Master state found yet.");
+  }
+}
+
+async function main() {
+  const [, , command, ...rest] = process.argv;
+  switch (command) {
+    case "init":
+      await handleInit(rest);
+      return;
+    case "check":
+      await handleCheck();
+      return;
+    case "--help":
+    case "-h":
+    case undefined:
+      console.log("Usage: dotai <command>\n\nCommands:\n  init   Scaffold a new project from an archetype\n  check  Validate dotai meta state\n");
+      return;
+    default:
+      die(`Unknown command '${command}'. Try 'dotai --help'.`);
+  }
+}
+
+main().catch((err) => die(err.stack || err.message));

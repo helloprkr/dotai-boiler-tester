@@ -1,0 +1,31 @@
+self-improve:
+  triggers:
+    - type: new_pattern_discovered
+      description: "A novel, repeatable pattern is used."
+      threshold: 3
+      units: files
+      action: suggest_new_rule
+  checks:
+    - type: consistency_check
+      description: "Ensure related rules are not contradictory."
+      action: flag_conflict
+
+taskmaster:
+  invariants:
+    - id: forbid_master_work
+      description: "Developers never work directly on the master tag."
+      enforcement:
+        - script: scripts/tag-preflight.sh
+        - ci: .github/workflows/dotai-ci.yml
+  workflows:
+    - id: weekly_meta_review
+      cadence: weekly
+      inputs:
+        - .claude/flashback/memory/WORKING_PLAN.md
+        - .claude/flashback/memory/HALLUCINATION_HUNTER.md
+      outcome: propose_rule_deltas
+
+documentation:
+  governance:
+    owner: "Meta Team"
+    review_cadence: quarterly

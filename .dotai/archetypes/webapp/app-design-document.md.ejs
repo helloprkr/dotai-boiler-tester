@@ -1,0 +1,19 @@
+# {{product_name}} Application Design
+
+## Domain Overview
+- Primary persona: Founder operating inside {{org}}
+- Key object model: Account → Workspace → Record
+- Access control: role-based (owner, contributor, viewer)
+
+## System Diagram
+- Web client ↔ API Gateway ↔ Service Layer ↔ DB
+- Background jobs for async work using queue (BullMQ)
+
+## Quality Attributes
+- Reliability: SLO 99.5% uptime
+- Security: OWASP top 10 mitigations, audit log stored in Postgres
+- Scalability: Horizontal API scale, DB read replicas once >1000 accounts
+
+## Open Questions
+- Do we need offline support?
+- Which analytics (PostHog, RudderStack)?

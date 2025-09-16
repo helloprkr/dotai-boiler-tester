@@ -1,0 +1,21 @@
+# {{product_name}} API Runbook
+
+## Overview
+- Service owners: Platform API Squad
+- Slack: #{{product_name}}-api
+- PagerDuty: {{product_name | downcase}}-api
+
+## Deployment
+- CI builds Docker image and pushes to ECR
+- ArgoCD syncs `infra/{{product_name}}-api` application
+
+## Monitoring
+- SLO: <1% 5xx per day
+- Dashboards: Grafana folder `API/{{product_name}}`
+- Alerts: latency >300ms p95 for 5 minutes
+
+## Incident Response
+1. Page on-call (PagerDuty schedule `api`)
+2. Capture request IDs from logs
+3. Update status page if customer-facing impact
+4. Record post-mortem tasks in Task Master tag `{{product_name}}-api/postmortem`

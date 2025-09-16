@@ -1,0 +1,36 @@
+<context>
+# Overview
+{{product_name}} is a {{org}} web application. Primary value: [fill].
+
+# Project Context
+**Project Status: Pre-MVP** (source of truth in `CLAUDE.md#project-status`)
+- Care: security, zod validation, authz, rate limiting.
+- Skip: premature optimization, exhaustive tests.
+
+# Core Features
+- Authentication → sessions, roles, audit
+- Data model X → CRUD, pagination
+- Reporting → filters, export
+
+# User Experience
+- Personas: [founder], [analyst]
+- Key flows: Sign-in → Create → Review → Share
+</context>
+<PRD>
+# Technical Architecture
+- Next.js/React or equivalent, API, DB, auth, observability
+
+# Development Roadmap
+- MVP: auth, core CRUD, minimal reporting
+- Enhancements: RBAC, background jobs, analytics
+
+# Logical Dependency Chain
+- Auth → Core CRUD → Reporting → Enhancements
+
+# Risks and Mitigations
+- Scope creep → stage gates
+- Security → lint rules + checklists
+
+# Appendix
+- Links, diagrams, open questions
+</PRD>

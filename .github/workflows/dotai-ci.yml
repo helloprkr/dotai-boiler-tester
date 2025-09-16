@@ -1,0 +1,31 @@
+name: dotai-ci
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate meta_profile.json
+        run: |
+          node -e "const fs=require('fs');const p='.dotai/meta_profile.json';const j=JSON.parse(fs.readFileSync(p,'utf8'));['prompt_metadata','v5_control_flags','v5_response_contract','invariants'].forEach(k=>{if(!(k in j)) {throw new Error('Missing '+k)} }); console.log('meta ok')"
+
+      - name: Forbid master tag in Task Master state
+        run: |
+          test -f .taskmaster/state.json || exit 0
+          node -e "const s=require('./.taskmaster/state.json'); if(s.currentTag==='master'){process.exit(1)}"
+
+      - name: Rule sanity
+        run: |
+          test -d .cursor/rules || exit 0
+          rg -n 'NEVER work directly on the `master` tag' .cursor/rules || true
+
+      - name: DotAI check
+        run: |
+          if [ -x ./bin/dotai ]; then ./bin/dotai check || true; fi

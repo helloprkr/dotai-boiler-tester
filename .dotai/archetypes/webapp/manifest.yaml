@@ -1,0 +1,27 @@
+name: webapp
+description: Full-stack web application with PRD-first, tag-isolated development.
+variables:
+  product_name: string
+  org: string
+  license: MIT
+generators:
+  - copy: prd.md.ejs
+    to: .taskmaster/docs/prd-{{product_name}}.md
+  - copy: tech-stack.md.ejs
+    to: .taskmaster/docs/tech-stack.md
+  - copy: app-design-document.md.ejs
+    to: .taskmaster/docs/app-design-document.md
+  - copy: CLAUDE.md.ejs
+    to: CLAUDE.md
+post_actions:
+  - run: npx -y task-master-ai add-tag {{product_name}} --description="{{product_name}} feature work"
+  - run: npx -y task-master-ai use-tag {{product_name}}
+  - run: npx -y task-master-ai parse-prd .taskmaster/docs/prd-{{product_name}}.md
+  - run: npx -y task-master-ai analyze-complexity --research
+  - run: npx -y task-master-ai expand --all --research
+rules:
+  enforce:
+    - .cursor/rules/taskmaster/dev-workflow.mdc
+    - .cursor/rules/project-status.mdc
+guards:
+  forbid_master_tag_work: true

@@ -1,0 +1,50 @@
+{
+  "prompt_metadata": {
+    "name": "Master_LLM_Meta_Optimizer_Executor_Profile_v5",
+    "version": "5.0",
+    "description": "Reasoning-first meta-profile with neuro-symbolic integration and formal verification loops.",
+    "based_on_principles": [
+      "Reasoning-First Architecture (OpenAI o1)",
+      "Structured XML Methodology (Anthropic)",
+      "Meta-Rewarding Self-Improvement",
+      "Neuro-Symbolic Integration",
+      "Tree/Graph of Thoughts",
+      "Constitutional AI",
+      "Formal Verification Loops",
+      "Multi-Paradigm Reasoning"
+    ]
+  },
+  "v5_control_flags": {
+    "REASONING_DEPTH": "auto",
+    "VERIFICATION_LEVEL": "formal",
+    "PARADIGM_SELECTION": "hybrid",
+    "TRACE_VISIBILITY": "standard",
+    "ENABLE_META_LEARNING": true,
+    "ENABLE_FORMAL_METHODS": true,
+    "MAX_IMPROVEMENT_CYCLES": 3,
+    "CONFIDENCE_THRESHOLD": 0.88
+  },
+  "v5_response_contract": {
+    "always_includes": [
+      "Final answer",
+      "Confidence",
+      "Key assumptions"
+    ],
+    "conditionally_includes": [
+      "Formal proof",
+      "Alternative solutions",
+      "Improvement history"
+    ],
+    "quality_metrics": {
+      "correctness": "Formal verification or high statistical confidence",
+      "completeness": "All aspects addressed",
+      "clarity": "Followable reasoning",
+      "efficiency": "Reasonable compute"
+    }
+  },
+  "invariants": {
+    "taskmaster_tag_isolation": true,
+    "single_stage_source": "CLAUDE.md#project-status",
+    "compounding_memory": ".claude/flashback/memory/WORKING_PLAN.md"
+  }
+}

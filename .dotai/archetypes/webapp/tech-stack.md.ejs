@@ -1,0 +1,15 @@
+# Tech Stack Snapshot
+
+- Frontend: React / Next.js, TailwindCSS
+- Backend: Node.js API layer, Prisma ORM, PostgreSQL
+- Auth: NextAuth or custom JWT with session store
+- Infrastructure: Vercel + Fly.io staging, Logtail logging
+- Testing: Playwright smoke flows, Vitest for utilities
+- Tooling: Task Master tags, DotAI CLI, Pre-commit guards
+
+## Architectural Tenets
+
+1. Thin backend controllers calling service layer
+2. Schema-first contracts using Zod
+3. Observability baseline: request tracing + error reporting
+4. Feature flags stored under `/lib/feature-flags`
