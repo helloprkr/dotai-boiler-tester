@@ -1,68 +1,85 @@
-# End Session Protocol
+# End Session Instructions
 
-## Purpose
-This document concludes an AI assistant session, capturing progress, decisions, and next steps for continuous development.
+1. Create a new file: `.ai/status/YYYY-MM-DD-EOD.md`
 
-## Session Summary
+2. Structure the update with sections:
 
-### Project
-[Project Name]
+   - Timestamp
+   - Development Steps
+   - Key Decisions
+   - Next Steps
 
-### Task
-[Brief description of the task that was addressed]
+3. For the Timestamp section:
+   
+   - Include "Creation Time" with the session start time
+   - Update "Last Updated" with the current UTC time
+   - Calculate and record "Session Duration" based on active work time
+   - List all contributors to the session
+   - Link to related session files if applicable
 
-### Accomplishments
-- [Major accomplishment 1]
-- [Major accomplishment 2]
-- [Additional accomplishments]
+4. For each section:
 
-### Decisions Made
-- [Key decision 1 with rationale]
-- [Key decision 2 with rationale]
-- [Additional decisions as needed]
+   - Use bullet points
+   - Be specific and use technical terms
+   - Keep content concise
 
-## Code Changes
+5. Development Steps:
 
-### Files Modified
-- [path/to/file1.js]: [Brief description of changes]
-- [path/to/file2.js]: [Brief description of changes]
+   - List modified files in dependency order
+   - Number each step
+   - Briefly describe changes and purpose for each file
+   - Use past tense
 
-### New Files Created
-- [path/to/newfile1.js]: [Purpose of the file]
-- [path/to/newfile2.js]: [Purpose of the file]
+6. Key Decisions:
 
-## Issues and Challenges
+   - List important decisions, their reasoning, and trade-offs
+   - Use past tense
 
-### Resolved Issues
-- [Issue 1]: [How it was resolved]
-- [Issue 2]: [How it was resolved]
+7. Next Steps:
 
-### Pending Issues
-- [Issue 1]: [Current status and potential solutions]
-- [Issue 2]: [Current status and potential solutions]
+   - List 3-5 prioritized tasks/features to work on next
+   - Specify affected components/code areas
+   - Highlight blockers or challenges
+   - Use future tense
+   - We don't care about performance and optimization for now. We need to get the core functionality working for MVP.
 
-## Learnings
-- [Key learning 1]
-- [Key learning 2]
-- [Additional learnings]
+8. For code blocks, prepend triple quotes with a space
 
-### Potential Codex Entries
-- [Suggest learnings that should be added to the Codex]
-- [Format: "Learning: [Topic] - [Brief description]"]
+9. End with a brief summary of overall progress and next session's focus
+
+10. Update the "Last Updated" timestamp one final time before concluding the session
+
+Example:
+
+# Session Update: 2023-04-15-EOD
+
+## Timestamp
+- **Creation Time**: 2023-04-15 09:00:00 UTC
+- **Last Updated**: 2023-04-15 13:45:00 UTC
+- **Session Duration**: 4 hours 45 minutes
+- **Contributors**: @maximvs, AI assistant
+- **Related Sessions**: [2023-04-14-EOD.md](./2023-04-14-EOD.md)
+
+## Development Steps
+
+1. `app/styles/globals.css`: Updated color scheme and typography
+   - Defined new color variables and font styles
+2. `app/utils/api.ts`: Created new API utility functions
+   - Implemented functions for fetching user data and posts
+3. `app/components/Header.tsx`: Added responsive navigation menu
+   - Created mobile-friendly dropdown menu using new styles
+4. `app/pages/index.tsx`: Implemented hero section with CTA
+   - Utilized new API functions to display dynamic content
+
+## Key Decisions
+
+- Chose Tailwind CSS for styling to improve development speed
+- Implemented server-side rendering for better SEO performance
 
 ## Next Steps
-1. [Immediate next step]
-2. [Future step]
-3. [Additional steps]
 
-## Related Resources
-- [Links to relevant documentation]
-- [Links to resources discovered during the session]
+1. Implement user authentication system
+2. Create dashboard page for logged-in users
+3. Optimize image loading and caching
 
----
-
-**Status Report Creation Instructions:**
-
-1. Copy this content to create a new status file
-2. Save as: `.ai/status/YYYY-MM-DD-[brief-task-name].md`
-3. This status can be referenced in future sessions to maintain context
+Progress: Completed main layout and homepage. Next session will focus on user authentication and dashboard implementation.
